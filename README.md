@@ -28,37 +28,38 @@ the data analysis side of the project.
 | **Rayhan Manoly** | Pipeline and orchestration, the API routes, the evidence cache (110 researched companies with cited sources), and the shared data contracts. |
 | **Kenza Driss** | Financial side: market data from daily prices, expected returns and risk, and the portfolio optimisation with three horizon options. |
 
-## What I am working on now
+## Case study: does an ethical screen cost returns?
 
-Independent analysis of the evidence and market data, in Python, pandas and SQL, in [`analysis/`](analysis/). Full write-up: [`analysis/README.md`](analysis/README.md).
+**Question.** Ethos excludes companies using a scoring rule on cited incidents. How much do the rule's settings decide who is excluded, and did excluding those companies cost money over three years?
 
-- [x] **Step 1.** Incident counts by cause and by sector, as rates per researched company. ([`01_incidents.py`](analysis/01_incidents.py))
-- [x] **Step 2.** How sensitive the exclusion rubric is: how many companies change outcome when its settings move. The Python rule matches the app's TypeScript exactly. ([`02_rubric_sensitivity.py`](analysis/02_rubric_sensitivity.py))
-- [x] **Step 3.** Market risk: volatility by sector, correlations, and how diversification reduces risk. ([`03_market_risk.py`](analysis/03_market_risk.py))
-- [x] **Step 4.** My own data pull: 3 years of daily prices for 97 companies. ([`04_fetch_prices.py`](analysis/04_fetch_prices.py))
-- [x] **Step 5.** Did the ethics screen cost money? A backtest with a random-baseline test. ([`05_ethics_backtest.py`](analysis/05_ethics_backtest.py))
-- [x] **Step 6.** The same questions in SQL. ([`06_sql.py`](analysis/06_sql.py))
-- [ ] **Next.** A short written report with the charts, a second dataset on a different topic, and a Power BI or Tableau dashboard.
+**Data.** 110 researched companies with 308 dated incidents (collected by a teammate with an AI research pass), plus 760 days of prices for 97 FTSE 100 companies that I downloaded myself.
 
-**First findings (Step 1):** 308 incidents across 80 of 110 researched companies, 58% confirmed. Anti-corruption and
-customer-practice problems are the most common causes. Energy has the most incidents per researched company (4.75). These
-reflect what was found and cited in the AI-assisted research pass, not the true number of incidents, and small sectors such
-as Real Estate have too few companies for reliable rates.
+**Method.** I rebuilt the scoring rule in Python and checked it against the app's TypeScript (identical results), moved one setting at a time, then rated the priced companies for a strict client, held each group in equal parts and compared returns, risk and worst fall. A random-baseline test (1,000 random groups of the same size) shows whether the gap is more than luck. The same questions are also answered in SQL.
 
-**Headline results**
-
-- The ethics rubric is stable on most settings, but the exclusion line and time decay change who is excluded (12 vs 18 companies for a typical institution when the line moves from 8 to 6).
+**Findings.**
+- The exclusion line decides the outcome: 12 companies excluded at the app's line, 18 if stricter, 6 if looser. How fast old incidents fade matters too (10 to 13 companies change), the weight on unproven allegations barely does.
+- In this window the excluded group returned more (19.6% vs 13.9% a year) at the same risk, but 92% of random groups of that size did worse, so the gap is high, not extreme.
 - Diversification gains flatten after about 10 to 15 holdings (26% volatility for 1 company, 14% for 10, 12% for 40).
-- In a 3-year backtest, the companies the strict rubric excludes returned more than those it keeps (19.6% vs 13.9% a year), but the gap is within what random groups of that size produce, and it carries look-ahead bias.
+- **Recommendation:** the screen did not add measurable risk and its return effect cannot be told apart from luck, so a charity can adopt it on ethical grounds rather than for returns.
+
+**Limitations.** Ratings use incidents known today applied to past prices (look-ahead bias). Three years is short. Severity and scale come from an AI pass, and only 107 of 332 companies have full evidence. Equal weights, not the app's optimised portfolios. Not financial advice.
+
+**Data preparation.** 97 tickers mapped to Yahoo symbols and all 97 downloaded (760 days); 20 missing price cells across 14 series left as gaps rather than filled; prices joined to evidence records, 96 matched and 1 priced company with no full evidence left out; 107 of 110 evidence records had full coverage.
+
+**See it.** One-page report: [`analysis/REPORT.md`](analysis/REPORT.md). Step-by-step write-up: [`analysis/README.md`](analysis/README.md). Interactive dashboard: `analysis/.venv/bin/streamlit run analysis/dashboard.py`.
+
+| Step | Script |
+|---|---|
+| 1. Incident counts by cause and sector | [`01_incidents.py`](analysis/01_incidents.py) |
+| 2. Rubric sensitivity | [`02_rubric_sensitivity.py`](analysis/02_rubric_sensitivity.py) |
+| 3. Market risk and diversification | [`03_market_risk.py`](analysis/03_market_risk.py) |
+| 4. Own price data pull | [`04_fetch_prices.py`](analysis/04_fetch_prices.py) |
+| 5. Ethics backtest with random baseline | [`05_ethics_backtest.py`](analysis/05_ethics_backtest.py) |
+| 6. SQL version | [`06_sql.py`](analysis/06_sql.py) |
+| 7. Streamlit dashboard | [`dashboard.py`](analysis/dashboard.py) |
 
 ![Incidents by cause](analysis/charts/incidents_by_cause.png)
-
-## Honest limits
-
-- Evidence covers 110 of 332 companies. The rest are marked "not rated".
-- Incident severity and scale come from an AI research pass, and the rubric thresholds are a judgement call.
-- Expected returns are assumptions (shrunk toward a 4.5% equity premium), not forecasts.
-- Educational prototype. Not financial advice.
+![Backtest growth](analysis/charts/ethics_backtest_growth.png)
 
 ## Run it
 

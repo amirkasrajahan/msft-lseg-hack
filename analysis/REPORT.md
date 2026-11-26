@@ -47,6 +47,8 @@ Risk was the same, but the passed group returned 5.7 points a year less.
 
 A charity using a strict screen should expect a possible return drag of a few points a year in a period like this one, but not a certain one, and about the same risk. Two settings deserve a clear explanation to the client: where the exclusion line sits, and how long an old incident stays against a company.
 
+**Recommendation:** the screen did not add measurable risk, and its return effect cannot be told apart from luck in this window, so a charity can adopt it on ethical grounds rather than for returns, while telling the client a return drag of a few points a year is possible.
+
 ## Next
 
-A longer price history to test across market conditions, rating the companies as they stood at each date, and a dashboard so a client can move the exclusion line and see the effect.
+A longer price history to test across market conditions, rating the companies as they stood at each date, and extending the dashboard (`dashboard.py`, where a client can already move the exclusion line and see the effect) with the app's optimised portfolios.

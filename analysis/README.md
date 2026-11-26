@@ -6,8 +6,9 @@ Data analysis on the Ethos evidence cache and market data. Separate from the app
 
 ```bash
 python3 -m venv analysis/.venv
-analysis/.venv/bin/pip install pandas matplotlib yfinance
+analysis/.venv/bin/pip install -r analysis/requirements.txt matplotlib
 analysis/.venv/bin/python analysis/01_incidents.py
+analysis/.venv/bin/streamlit run analysis/dashboard.py   # the dashboard
 ```
 
 ## Steps
@@ -20,6 +21,7 @@ analysis/.venv/bin/python analysis/01_incidents.py
 | 4 | `04_fetch_prices.py` | Get 3 years of daily prices for the 97 companies (my own data pull) | Pulling data from a web source, cleaning, saving |
 | 5 | `05_ethics_backtest.py` | Did excluding companies on ethical grounds cost money? | Joining datasets, returns, drawdown, risk-adjusted return, random-baseline test |
 | 6 | `06_sql.py` | The same questions in SQL (SQLite) | SELECT, JOIN vs LEFT JOIN, GROUP BY, HAVING, CASE, subquery, window function |
+| 7 | `dashboard.py` | Let a user move the exclusion line and see who is excluded and what it did to returns | Streamlit, interactive controls, reusing a shared module |
 
 ## Caveats to state in any write-up
 
