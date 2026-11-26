@@ -1,6 +1,6 @@
 # Does an ethical screen cost returns? Evidence from 96 FTSE 100 companies
 
-**Amir** · Python, pandas, SQL · Code: [`analysis/`](.) · Data period: Nov 2023 to Nov 2026
+**Amir** · Python, pandas, SQL · Code: [`analysis/`](.) · [Live dashboard](https://ethos-ethics-screen.streamlit.app/) · Data period: Nov 2023 to Nov 2026
 
 ## Question
 

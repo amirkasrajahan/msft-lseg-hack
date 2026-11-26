@@ -46,7 +46,7 @@ the data analysis side of the project.
 
 **Data preparation.** 97 tickers mapped to Yahoo symbols and all 97 downloaded (760 days); 20 missing price cells across 14 series left as gaps rather than filled; prices joined to evidence records, 96 matched and 1 priced company with no full evidence left out; 107 of 110 evidence records had full coverage.
 
-**See it.** One-page report: [`analysis/REPORT.md`](analysis/REPORT.md). Step-by-step write-up: [`analysis/README.md`](analysis/README.md). Interactive dashboard: `analysis/.venv/bin/streamlit run analysis/dashboard.py`.
+**See it.** One-page report: [`analysis/REPORT.md`](analysis/REPORT.md). Step-by-step write-up: [`analysis/README.md`](analysis/README.md). **Live dashboard:** [https://ethos-ethics-screen.streamlit.app/](https://ethos-ethics-screen.streamlit.app/) (move the exclusion line and see who is excluded and what it did to returns; it may take about 30 seconds to wake up). To run it locally: `analysis/.venv/bin/streamlit run analysis/dashboard.py`.
 
 | Step | Script |
 |---|---|
